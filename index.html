@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>X-Touch Script Studio</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cubase MIDI Remote</p>
+          <h1>X-Touch Script Studio</h1>
+        </div>
+        <div class="toolbar">
+          <button id="openButton" class="button primary">Open Script</button>
+          <button id="saveButton" class="button" disabled>Save + Backup</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="file-card">
+            <span class="status-dot" id="statusDot"></span>
+            <div>
+              <strong id="fileName">No script loaded</strong>
+              <small id="filePath">Open your Cubase X-Touch JavaScript file.</small>
+            </div>
+          </div>
+
+          <nav class="tabs" aria-label="Editor sections">
+            <button class="tab active" data-tab="configuration">Configuration</button>
+            <button class="tab" data-tab="visibility">Channel Visibility</button>
+            <button class="tab" data-tab="code">Code View</button>
+          </nav>
+
+          <section id="configurationPanel" class="panel-section active">
+            <h2>General behavior</h2>
+            <label class="switch-row">
+              <span><strong>Auto Select</strong><small>Select a channel when its fader is touched.</small></span>
+              <input id="enableAutoSelect" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span><strong>Main Fader → Control Room</strong><small>Otherwise maps to the first output channel.</small></span>
+              <input id="mapMainFaderToControlRoom" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span><strong>Reset Pan on Encoder Push</strong><small>Push centers pan instead of toggling monitor.</small></span>
+              <input id="resetPanOnEncoderPush" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span><strong>Disable Jog Wheel Zoom</strong><small>Jog moves the cursor while Zoom mode is active.</small></span>
+              <input id="disableJogWheelZoom" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span><strong>Channel Buttons Navigate Pages</strong><small>Shift then moves mixer channels.</small></span>
+              <input id="mapChannelButtonsToParameterPageNavigation" type="checkbox" />
+            </label>
+            <label class="switch-row">
+              <span><strong>Flip Display Rows by Default</strong><small>Reverse scribble-strip name and value rows.</small></span>
+              <input id="flipDisplayRowsByDefault" type="checkbox" />
+            </label>
+
+            <label class="field-label" for="displayColorMode">Scribble strip colors</label>
+            <select id="displayColorMode">
+              <option value="channels">Channel colors</option>
+              <option value="encoders">Encoder assignment colors</option>
+              <option value="none">No color management</option>
+            </select>
+
+            <label class="field-label" for="deviceLayout">Device layout</label>
+            <select id="deviceLayout">
+              <option value='["main"]'>X-Touch only</option>
+              <option value='["extender","main"]'>Extender left + X-Touch</option>
+              <option value='["main","extender"]'>X-Touch + extender right</option>
+            </select>
+          </section>
+
+          <section id="visibilityPanel" class="panel-section">
+            <h2>Visible channel types</h2>
+            <div id="visibilityControls" class="visibility-grid"></div>
+          </section>
+
+          <section id="codePanel" class="panel-section code-panel">
+            <div class="code-heading">
+              <h2>Script source</h2>
+              <button id="applyCodeButton" class="button small" disabled>Apply code changes</button>
+            </div>
+            <textarea id="codeEditor" spellcheck="false" aria-label="Script source code"></textarea>
+          </section>
+        </aside>
+
+        <section class="controller-stage">
+          <div class="stage-heading">
+            <div>
+              <p class="eyebrow">Visual preview</p>
+              <h2>Behringer X-Touch Universal</h2>
+            </div>
+            <span id="dirtyBadge" class="badge hidden">Unsaved changes</span>
+          </div>
+
+          <div class="controller">
+            <div class="display-row" id="displayRow"></div>
+            <div class="channel-row" id="channelRow"></div>
+            <div class="master-section">
+              <div class="master-buttons">
+                <button>READ</button><button>WRITE</button><button>TRIM</button><button>TOUCH</button>
+                <button>LATCH</button><button>GROUP</button><button>SAVE</button><button>UNDO</button>
+              </div>
+              <div class="transport">
+                <button>⏮</button><button>⏪</button><button>▶</button><button>⏩</button><button>⏺</button>
+              </div>
+              <div class="jog-wheel"><span>JOG</span></div>
+              <div class="master-fader"><div class="fader-cap"></div></div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <article>
+              <strong>Safe editing</strong>
+              <p>The app replaces only known configuration values and keeps the rest of the script intact.</p>
+            </article>
+            <article>
+              <strong>Automatic backup</strong>
+              <p>Every save creates a timestamped copy beside the original script.</p>
+            </article>
+            <article>
+              <strong>Future mapping view</strong>
+              <p>Next we can trace each physical control to its Cubase binding and display it here.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer id="messageBar" aria-live="polite">Ready. Open an X-Touch MIDI Remote script to begin.</footer>
+    </div>
+<script type="module" src="/src/main.ts"></script>  </body>
+</html>

@@ -1,0 +1,262 @@
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #eef2f7;
+  background: #171a1f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top, #252a32 0%, #171a1f 52%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid #566171;
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: #f5f7fa;
+  background: #343a44;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: 68px minmax(0, 1fr) 30px;
+  width: 100vw;
+  height: 100vh;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 20px;
+  border-bottom: 1px solid #3c434e;
+  background: rgba(30, 34, 40, 0.96);
+}
+
+.app-title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.app-subtitle {
+  margin-top: 2px;
+  color: #8f99a8;
+  font-size: 12px;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  min-height: 0;
+}
+
+.controller-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.panel-heading h1,
+.inspector-heading h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.panel-heading p,
+.inspector-heading p {
+  margin: 5px 0 0;
+  color: #929cab;
+  font-size: 13px;
+}
+
+.status-badge {
+  flex: 0 0 auto;
+  border: 1px solid #45654f;
+  border-radius: 999px;
+  padding: 5px 9px;
+  color: #a8d9b6;
+  background: #213329;
+  font-size: 11px;
+}
+
+.controller-stage {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #363d48;
+  border-radius: 16px;
+  background:
+    linear-gradient(145deg, #1b1f25, #12151a);
+}
+
+#controller-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  padding: 14px;
+}
+
+.inspector-panel {
+  min-height: 0;
+  overflow: auto;
+  border-left: 1px solid #3b424d;
+  padding: 18px;
+  background: #20242a;
+}
+
+.inspector-heading {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #383f49;
+}
+
+.inspector-empty {
+  margin-top: 24px;
+  border: 1px dashed #4b5563;
+  border-radius: 12px;
+  padding: 22px;
+  color: #9aa4b2;
+  text-align: center;
+}
+
+.inspector-content {
+  display: grid;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.property-group {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  border: 1px solid #373e48;
+  border-radius: 10px;
+  padding: 12px;
+  background: #292e36;
+}
+
+.property-label {
+  color: #8f99a8;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.property-group strong,
+.property-group span:not(.property-label) {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+pre {
+  max-width: 100%;
+  margin: 0;
+  overflow: auto;
+  color: #b7c5d8;
+  font-size: 11px;
+  white-space: pre-wrap;
+}
+
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 14px;
+  border-top: 1px solid #3c434d;
+  color: #8e98a6;
+  background: #1d2127;
+  font-size: 11px;
+}
+
+.surface-control-selected > * {
+  filter:
+    drop-shadow(0 0 3px #56a8ff)
+    drop-shadow(0 0 7px rgba(86, 168, 255, 0.55));
+}
+
+.surface-control-selected > rect,
+.surface-control-selected > circle {
+  stroke: #78baff;
+  stroke-width: 3;
+}
+
+g[data-control-id]:focus-visible {
+  outline: none;
+  filter:
+    drop-shadow(0 0 3px #8cc8ff)
+    drop-shadow(0 0 8px rgba(140, 200, 255, 0.6));
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+
+  .controller-panel {
+    padding: 12px;
+  }
+
+  .inspector-panel {
+    padding: 14px;
+  }
+
+  .property-grid {
+    grid-template-columns: 1fr;
+  }
+}
